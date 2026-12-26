@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #e7ece9;
+  --color-sheet: #ffffff;
+  --color-row-alt: #f2f5f3;
+  --color-bar: #dce3de;
+  --color-line: #bec8c1;
+  --color-line-soft: #d7dfd9;
+  --color-masthead: #1e3a34;
+  --color-masthead-ink: #f3f6f4;
+  --color-masthead-muted: #c2d1cb;
+  --color-ink: #18211e;
+  --color-ink-muted: #4b5954;
+  --color-accent: #1d594c;
+  --color-accent-hover: #133e35;
+  --color-cta: #a34e00;
+  --color-cta-hover: #823d00;
+  --color-danger: #a12622;
+  --color-ok: #1d5c37;
+}
+
+:root {
+  color-scheme: light;
+  --shadow-card: #c6cfc9;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: #121816;
+  --color-sheet: #1b2320;
+  --color-row-alt: #222c28;
+  --color-bar: #26322d;
+  --color-line: #374640;
+  --color-line-soft: #2d3a35;
+  --color-masthead: #142622;
+  --color-masthead-ink: #eef3f0;
+  --color-masthead-muted: #b2c4bc;
+  --color-ink: #edf2ef;
+  --color-ink-muted: #a8b8b1;
+  --color-accent: #6dc7b1;
+  --color-accent-hover: #91d8c7;
+  --color-cta: #b35600;
+  --color-cta-hover: #934600;
+  --color-danger: #f28b82;
+  --color-ok: #7cd49b;
+  --shadow-card: #0c110f;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cta);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .panel-card {
+    background-color: var(--color-sheet);
+    border: 1px solid var(--color-line);
+    border-radius: 3px;
+    box-shadow: 2px 2px 0 0 var(--shadow-card);
+  }
+}

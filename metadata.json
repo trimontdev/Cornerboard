@@ -1,0 +1,6 @@
+{
+  "name": "Cornerboard",
+  "description": "A straightforward community forum for writing posts, replying to threads, and sharing ideas for an upcoming game.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
